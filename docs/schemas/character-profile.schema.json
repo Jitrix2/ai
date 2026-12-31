@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-characters:character-profile:1.0",
+  "title": "CharacterProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "identity",
+    "personality",
+    "background",
+    "communication",
+    "behavior",
+    "relationshipDefaults",
+    "scenario",
+    "greeting",
+    "instructions",
+    "metadata"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "personality": {
+      "$ref": "#/$defs/personality"
+    },
+    "background": {
+      "$ref": "#/$defs/background"
+    },
+    "communication": {
+      "$ref": "#/$defs/communication"
+    },
+    "behavior": {
+      "$ref": "#/$defs/behavior"
+    },
+    "relationshipDefaults": {
+      "$ref": "#/$defs/relationshipDefaults"
+    },
+    "scenario": {
+      "$ref": "#/$defs/scenario"
+    },
+    "greeting": {
+      "$ref": "#/$defs/greeting"
+    },
+    "instructions": {
+      "$ref": "#/$defs/instructions"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gender": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "avatarUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        }
+      }
+    },
+    "personality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "traits",
+        "strengths",
+        "weaknesses",
+        "values"
+      ],
+      "properties": {
+        "traits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "presetIds",
+            "custom"
+          ],
+          "properties": {
+            "presetIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "maxLength": 80
+              }
+            },
+            "custom": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        "temperament": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "strengths": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 20,
+          "type": "array"
+        },
+        "weaknesses": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 20,
+          "type": "array"
+        },
+        "values": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 20,
+          "type": "array"
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interests",
+        "importantEvents"
+      ],
+      "properties": {
+        "biography": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "occupation": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "education": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "interests": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 30,
+          "type": "array"
+        },
+        "importantEvents": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 30,
+          "type": "array"
+        }
+      }
+    },
+    "communication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "style",
+        "immersion",
+        "emotionalExpressiveness",
+        "initiative",
+        "responseLength",
+        "roleplay",
+        "emojiUsage",
+        "humor",
+        "customInstructions"
+      ],
+      "properties": {
+        "style": {
+          "const": "natural_chat"
+        },
+        "immersion": {
+          "enum": [
+            "medium",
+            "high"
+          ]
+        },
+        "emotionalExpressiveness": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "adaptive"
+          ]
+        },
+        "initiative": {
+          "enum": [
+            "passive",
+            "balanced",
+            "active"
+          ]
+        },
+        "responseLength": {
+          "enum": [
+            "short",
+            "medium",
+            "long",
+            "adaptive"
+          ]
+        },
+        "roleplay": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "format"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "format": {
+              "const": "adaptive"
+            }
+          }
+        },
+        "emojiUsage": {
+          "enum": [
+            "none",
+            "rare",
+            "moderate",
+            "frequent",
+            "character_dependent"
+          ]
+        },
+        "humor": {
+          "enum": [
+            "none",
+            "light",
+            "sarcastic",
+            "dark",
+            "character_dependent"
+          ]
+        },
+        "customInstructions": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 20,
+          "type": "array"
+        }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principles",
+        "habits",
+        "reactions",
+        "rules"
+      ],
+      "properties": {
+        "principles": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 20,
+          "type": "array"
+        },
+        "habits": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 30,
+          "type": "array"
+        },
+        "reactions": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 30,
+          "type": "array"
+        },
+        "rules": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 30,
+          "type": "array"
+        }
+      }
+    },
+    "relationshipDefaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "openness",
+        "friendliness",
+        "trust",
+        "emotionalDistance"
+      ],
+      "properties": {
+        "openness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "friendliness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "trust": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "emotionalDistance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initialSituation"
+      ],
+      "properties": {
+        "setting": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "initialSituation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "relationshipContext": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "greeting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firstMessage",
+        "alternativeGreetings"
+      ],
+      "properties": {
+        "firstMessage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "alternativeGreetings": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 5,
+          "type": "array"
+        }
+      }
+    },
+    "instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "systemInstructions",
+        "restrictions"
+      ],
+      "properties": {
+        "systemInstructions": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "restrictions": {
+          "$ref": "#/$defs/stringList",
+          "maxItems": 30,
+          "type": "array"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tags",
+        "category",
+        "contentRating",
+        "locale"
+      ],
+      "properties": {
+        "tags": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "contentRating": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        }
+      }
+    }
+  }
+}
