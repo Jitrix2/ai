@@ -5,6 +5,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AiGatewayModule } from './ai-gateway/ai-gateway.module.js';
 import { DatabaseModule } from './database/database.module.js';
+import { CharactersModule } from './characters/characters.module.js';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { DatabaseModule } from './database/database.module.js';
     }),
     DatabaseModule,
     AiGatewayModule,
+    CharactersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
